@@ -1,13 +1,11 @@
 CREATE DATABASE IF NOT EXISTS silver_gym_db;
 USE silver_gym_db;
 
--- 1. Roles (Untuk RBAC)
 CREATE TABLE roles (
     id INT AUTO_INCREMENT PRIMARY KEY,
     role_name VARCHAR(50) NOT NULL UNIQUE
 );
 
--- 2. Users (Akun Utama)
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(100) NOT NULL UNIQUE,
@@ -18,7 +16,6 @@ CREATE TABLE users (
     FOREIGN KEY (role_id) REFERENCES roles(id)
 );
 
--- 3. Profiles (Detail Pengguna)
 CREATE TABLE profiles (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL UNIQUE,
@@ -29,7 +26,6 @@ CREATE TABLE profiles (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- 4. Gym Packages (Produk)
 CREATE TABLE gym_packages (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -38,7 +34,6 @@ CREATE TABLE gym_packages (
     description TEXT
 );
 
--- 5. Gym Schedules (Jadwal Sesi)
 CREATE TABLE gym_schedules (
     id INT AUTO_INCREMENT PRIMARY KEY,
     day_of_week ENUM('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday') NOT NULL,
@@ -49,11 +44,10 @@ CREATE TABLE gym_schedules (
     capacity INT NOT NULL DEFAULT 20
 );
 
--- 6. Reservations (Booking)
 CREATE TABLE reservations (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
-    schedule_id INT, -- Bisa NULL jika booking general entry tanpa kelas khusus
+    schedule_id INT, 
     booking_date DATE NOT NULL,
     status ENUM('Pending', 'Confirmed', 'Cancelled', 'Completed') DEFAULT 'Pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -61,7 +55,7 @@ CREATE TABLE reservations (
     FOREIGN KEY (schedule_id) REFERENCES gym_schedules(id)
 );
 
--- 7. Payments (Transaksi)
+
 CREATE TABLE payments (
     id INT AUTO_INCREMENT PRIMARY KEY,
     reservation_id INT NOT NULL,
@@ -72,15 +66,25 @@ CREATE TABLE payments (
     FOREIGN KEY (reservation_id) REFERENCES reservations(id)
 );
 
--- 8. Activity Logs (Audit Trail)
+
 CREATE TABLE activity_logs (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT, -- NULL jika sistem error/visitor
+    user_id INT,
     action VARCHAR(255) NOT NULL,
     details TEXT,
     ip_address VARCHAR(45),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- SEEDING DATA (Penting untuk Role Awal)
+
 INSERT INTO roles (role_name) VALUES ('Admin'), ('Member');
+INSERT INTO users (email, password_hash, role_id)
+VALUES 
+('admin1@silvergym.com', '$2y$10$abcdefghijklmnopqrstuv', 1),
+('admin2@silvergym.com', '$2y$10$abcdefghijklmnopqrstuv', 1);
+
+
+INSERT INTO profiles (user_id, full_name, phone_number, address, gender)
+VALUES
+(1, 'John Doe', '081234567890', 'Jl. Kebugaran No.1, Jakarta', 'Male'),
+(2, 'Jane Smith', '089876543210', 'Jl. Olahraga No.2, Bandung', 'Female');

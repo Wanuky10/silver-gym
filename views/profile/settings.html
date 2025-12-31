@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings - Silver Gym</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css"> <link rel="stylesheet" href="/css/user.css">  <style>
+        /* Sembunyikan konten sampai JS selesai merender layout agar tidak berkedip */
+        body { visibility: hidden; opacity: 0; transition: opacity 0.2s; }
+        body.loaded { visibility: visible; opacity: 1; }
+        
+        .admin-mode-active {
+            padding: 0 !important;
+            margin: 0 !important;
+            max-width: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="toast-container"></div>
+
+    <div id="profileContentWrapper">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4 pt-4 max-w-800 mx-auto" id="pageHeader">
+            <div>
+                <h2 class="fw-bold text-dark mb-0">Account Settings</h2>
+                <p class="text-muted small mb-0">Manage your personal information.</p>
+            </div>
+            <span id="roleBadge"></span>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 max-w-800 mx-auto">
+                
+                <div class="card shadow-sm border-0 mb-4 animate-up">
+                    <div class="card-header bg-white py-3 border-bottom d-flex align-items-center">
+                        <i class="fas fa-user-circle me-2 text-primary fa-lg"></i>
+                        <h5 class="mb-0 fw-bold text-primary">Profile Details</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" id="fullName" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" id="email" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="text" id="phone" class="form-control">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Gender</label>
+                                    <select id="gender" class="form-select form-control">
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Address</label>
+                                <textarea id="address" class="form-control" rows="3"></textarea>
+                            </div>
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-silver" style="width: auto;">
+                                    <i class="fas fa-save me-2"></i> Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0 animate-up" style="animation-delay: 0.1s;">
+                    <div class="card-header bg-white py-3 border-bottom d-flex align-items-center">
+                        <i class="fas fa-lock me-2 text-danger fa-lg"></i>
+                        <h5 class="mb-0 fw-bold text-danger">Security</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="passwordForm">
+                            <div class="mb-3">
+                                <label class="form-label">Current Password</label>
+                                <input type="password" id="currentPassword" class="form-control" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">New Password</label>
+                                    <input type="password" id="newPassword" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Confirm</label>
+                                    <input type="password" id="confirmPassword" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-outline-danger w-100">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/profile.js"></script>
+</body>
+</html>

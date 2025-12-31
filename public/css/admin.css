@@ -1,0 +1,425 @@
+/* =========================================
+   1. VARIABLES & ADMIN LAYOUT
+   ========================================= */
+:root {
+    --sidebar-width: 260px;
+    --sidebar-collapsed: 80px;       
+    --header-height: 70px;
+    --transition-speed: 0.3s;
+}
+
+.admin-container {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    height: 100vh;
+    transition: grid-template-columns var(--transition-speed) ease;
+    overflow: hidden; /* Cegah scroll horizontal */
+}
+
+body.collapsed .admin-container {
+    grid-template-columns: var(--sidebar-collapsed) 1fr;
+}
+
+/* =========================================
+   2. SIDEBAR STYLING
+   ========================================= */
+.sidebar {
+    background-color: var(--primary-dark);
+    color: #cbd5e1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.05);
+    z-index: 100; /* Sidebar Layer */
+    overflow-y: auto;
+    transition: all var(--transition-speed) ease;
+}
+
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+.sidebar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    flex-shrink: 0; /* Mencegah logo gepeng */
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-menu a {
+    text-decoration: none;
+    color: #94a3b8;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+.sidebar-menu a i {
+    font-size: 1.2rem;
+    min-width: 24px;
+    text-align: center;
+}
+
+.sidebar-menu a:hover {
+    background-color: rgba(255,255,255,0.05);
+    color: white;
+    transform: translateX(4px);
+}
+
+.sidebar-menu a.active {
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+    color: white;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+}
+
+/* --- COLLAPSED STATE STYLING --- */
+body.collapsed .sidebar-brand span.brand-text,
+body.collapsed .sidebar-menu a span {
+    opacity: 0;
+    width: 0;
+    display: none;
+}
+
+body.collapsed .sidebar-brand {
+    justify-content: center;
+    padding-left: 0;
+}
+
+body.collapsed .sidebar-menu a {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+body.collapsed .sidebar-menu a:hover {
+    transform: none;
+    background-color: var(--accent-color);
+}
+
+/* Toggle Button (Hamburger) */
+.toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--primary-dark);
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background 0.2s;
+}
+.toggle-btn:hover {
+    background-color: rgba(0,0,0,0.05);
+}
+
+/* =========================================
+   3. MAIN CONTENT & STATS
+   ========================================= */
+.main-content {
+    padding: 2.5rem;
+    background-color: #f8fafc;
+    height: 100vh; 
+    overflow-y: auto; 
+    position: relative;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-color);
+}
+
+.stat-card p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin: 0;
+}
+
+/* =========================================
+   4. TABLES & DATA CONTAINERS
+   ========================================= */
+.table-container {
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 1rem;
+}
+
+.custom-table th {
+    background-color: #f8fafc;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 2px solid var(--border-color);
+    white-space: nowrap; /* Mencegah header turun baris */
+}
+
+.custom-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    vertical-align: middle;
+    font-size: 0.95rem;
+    white-space: nowrap; /* Default: satu baris */
+}
+
+/* Kolom ke-2 (Biasanya Nama/Email) boleh wrapping */
+.custom-table td:nth-child(2) {
+    white-space: normal;
+    min-width: 180px;
+}
+
+.custom-table tr:last-child td {
+    border-bottom: none;
+}
+
+.custom-table tr:hover td {
+    background-color: #f1f5f9;
+}
+
+/* =========================================
+   5. SEARCH BAR & FORMS
+   ========================================= */
+input[type="text"][id$="Search"] {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 50px; /* Pill shape */
+    border: 1px solid var(--border-color);
+    /* Icon Search SVG encoded */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 15px center;
+    padding: 10px 10px 10px 45px; /* Kiri dilonggarkan untuk icon */
+    transition: all 0.2s;
+}
+
+input[type="text"][id$="Search"]:focus {
+    max-width: 500px;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+    outline: none;
+}
+
+/* =========================================
+   6. STATUS BADGES
+   ========================================= */
+.badge {
+    padding: 0.4em 0.8em;
+    border-radius: 50px; /* Pill shape badge */
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 5px;
+}
+
+.badge.bg-success { 
+    background-color: #d1fae5 !important; color: #059669 !important; border: 1px solid #a7f3d0; 
+}
+.badge.bg-danger { 
+    background-color: #fee2e2 !important; color: #b91c1c !important; border: 1px solid #fecaca; 
+}
+.badge.bg-primary { 
+    background-color: #e0f2fe !important; color: #0284c7 !important; border: 1px solid #bae6fd; 
+}
+.badge.bg-warning { 
+    background-color: #fef3c7 !important; color: #d97706 !important; border: 1px solid #fde68a; 
+}
+.badge.bg-secondary { 
+    background-color: #f1f5f9 !important; color: #475569 !important; border: 1px solid #e2e8f0; 
+}
+
+/* =========================================
+   7. ACTION BUTTONS (Circular)
+   ========================================= */
+/* Tombol kecil bulat khusus untuk aksi di tabel (Edit/Delete) */
+.custom-table .btn-sm {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.custom-table .btn-sm:hover {
+    transform: scale(1.1);
+}
+
+.custom-table .btn-sm i {
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   8. MODALS (Popups)
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Layer di atas Sidebar */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+@keyframes modalPop {
+    0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-box {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 480px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    position: relative;
+    transform: scale(1);
+}
+
+.modal-overlay.active .modal-box {
+    animation: modalPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-box h4 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+/* Modal Form Elements */
+.modal-box label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.modal-box input, 
+.modal-box select {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.2rem;
+    transition: all 0.2s;
+}
+
+.modal-box input:focus, 
+.modal-box select:focus {
+    border-color: var(--accent-color);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+    outline: none;
+}
+
+/* Modal Actions Buttons */
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Secondary Button (Cancel) */
+.btn-secondary {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #f1f5f9;
+    color: var(--primary-dark);
+    border-color: #cbd5e1;
+}

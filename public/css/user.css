@@ -1,0 +1,425 @@
+/* 1. USER NAVBAR & HERO */
+.navbar-silver {
+    background-color: var(--primary-dark);
+    height: 70px;
+    /* Tinggi disamakan dengan Admin Header */
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    /* Garis halus pemisah */
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.5px;
+    transition: opacity 0.2s;
+}
+
+.navbar-brand:hover {
+    opacity: 0.9;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+    /* Jarak antar menu lebih rapat agar terlihat satu kesatuan */
+    align-items: center;
+    height: 100%;
+}
+
+.nav-links a {
+    color: #94a3b8;
+    /* Warna teks abu-abu (Sama dengan sidebar admin inactive) */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 10px 16px;
+    /* Padding tombol */
+    border-radius: 8px;
+    /* Sudut membulat (Sama dengan sidebar admin) */
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    /* Efek hover halus */
+    color: white;
+    transform: translateY(-1px);
+}
+
+.nav-links a.active {
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+    color: white;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    /* Glow effect biru */
+    font-weight: 600;
+}
+
+.nav-links a.text-danger {
+    color: #ef4444;
+    margin-left: 10px;
+    /* Sedikit jarak dari menu utama */
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+
+.nav-links a.text-danger:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.5);
+    transform: translateY(-1px);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    /* Penting agar anak-anaknya bisa absolute */
+    height: 600px;
+    /* Tinggi tetap untuk hero */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    /* Memotong gambar yang keluar area */
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    margin-bottom: 3rem;
+    box-shadow: var(--shadow-lg);
+    background-color: var(--primary-dark);
+    /* Fallback color saat loading */
+}
+
+/* Container Slideshow */
+.hero-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /* Berada di layer paling belakang */
+}
+
+/* Overlay Gelap di atas gambar (Agar teks terbaca) */
+.hero-slideshow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.7) 100%);
+    z-index: 2;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    /* Default tidak terlihat */
+    z-index: 1;
+    animation: slideAnimation 15s infinite;
+}
+
+/* Gambar 1: Mulai langsung (Delay 0s) */
+.slide:nth-child(1) {
+    animation-delay: 0s;
+}
+
+/* Gambar 2: Mulai setelah 5 detik */
+.slide:nth-child(2) {
+    animation-delay: 5s;
+}
+
+/* Gambar 3: Mulai setelah 10 detik */
+.slide:nth-child(3) {
+    animation-delay: 10s;
+}
+
+/* Keyframes: Mengatur kapan gambar muncul dan hilang dalam 1 siklus (15s) */
+@keyframes slideAnimation {
+    0% {
+        opacity: 0;
+        transform: scale(1.05);
+        /* Sedikit zoom-in effect */
+    }
+
+    10% {
+        opacity: 1;
+        /* Muncul cepat dalam 1.5 detik pertama (10% dari 15s) */
+    }
+
+    33% {
+        opacity: 1;
+        /* Tetap terlihat sampai detik ke-5 (33%) */
+    }
+
+    43% {
+        opacity: 0;
+        /* Memudar pelan-pelan menuju gambar berikutnya */
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        /* Tetap tersembunyi sampai giliran berikutnya */
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    /* Layer paling atas */
+    padding: 2rem;
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #cbd5e1;
+    margin-bottom: 2rem;
+}
+
+
+/* 2. SCHEDULE & CARDS */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 1rem;
+}
+
+.feature-card {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-color);
+}
+
+.feature-card .btn {
+    margin-top: auto;
+}
+
+.schedule-item {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+    border-left: 5px solid var(--accent-color);
+    transition: all 0.2s;
+}
+
+.schedule-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateX(5px);
+}
+
+.schedule-info h5 {
+    margin: 0;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.schedule-info p {
+    margin: 5px 0 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.capacity-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.capacity-badge.full {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.capacity-badge.available {
+    background: #dcfce7;
+    color: #10b981;
+}
+
+/* 3. MODAL POPUP  */
+
+/* 1. Overlay (Latar Gelap) - Fade In Halus */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    /* Sedikit lebih gelap agar fokus */
+    backdrop-filter: blur(5px);
+    /* Efek blur di latar belakang */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    /* Transisi halus untuk background */
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* 2. Definisi Animasi "Membal" (Bouncy) */
+@keyframes modalBounce {
+    0% {
+        opacity: 0;
+        transform: scale(0.7) translateY(-50px);
+        /* Mulai kecil & agak ke atas */
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+        /* Membesar sedikit melebihi ukuran normal (Overshoot) */
+    }
+
+    70% {
+        transform: scale(0.95);
+        /* Mengecil sedikit (Rebound) */
+    }
+
+    100% {
+        transform: scale(1) translateY(0);
+        /* Kembali ke ukuran normal */
+    }
+}
+
+/* 3. Kotak Modal */
+.modal-box {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    /* Shadow lebih dalam */
+    position: relative;
+
+    /* Default state sebelum aktif (hidden) */
+    opacity: 0;
+    transform: scale(0.7);
+}
+
+/* Saat Modal Aktif -> Jalankan Animasi */
+.modal-overlay.active .modal-box {
+    opacity: 1;
+    /* Parameter animasi: Nama | Durasi | Tipe Timing (Smooth) | Mode */
+    animation: modalBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* --- Styling Isi Modal Tetap Sama --- */
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.bg-light {
+    background-color: #f8fafc !important;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.payment-method-card {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.payment-method-card:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.1);
+}
+
+.payment-method-card i {
+    color: #1a1f71;
+}
+
+.total-section {
+    border-top: 2px dashed var(--border-color);
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.amount-display {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+}

@@ -1,0 +1,327 @@
+/* 1. VARIABLES & RESET (GLOBAL) */
+:root {
+    --primary-dark: #0f172a;
+    --primary-light: #1e293b;
+    --accent-color: #0ea5e9;
+    --accent-hover: #0284c7;
+    --bg-body: #f1f5f9;
+    --bg-card: #ffffff;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scrollbar-width: none;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 2. SHARED COMPONENTS (Buttons, Forms, Toast) */
+
+/* Tombol Utama (Silver/Dark) */
+.btn-silver {
+    background-color: var(--primary-dark);
+    color: white;
+    padding: 0.8rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    border: none;
+    width: 100%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-silver:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.btn-silver:disabled {
+    background-color: var(--primary-light);
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Tombol Sekunder (Cancel/Back) - Memperbaiki tampilan tombol abu-abu */
+.btn-secondary {
+    background-color: white;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 0.8rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    width: 100%;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background-color: #f1f5f9;
+    color: var(--primary-dark);
+    border-color: #cbd5e1;
+}
+
+/* Form Inputs */
+.form-control {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    width: 100%;
+    display: block;
+}
+
+.form-control:focus {
+    background-color: #fff;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    outline: none;
+}
+
+/* Toast Notifications */
+#toast-container {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999;
+}
+
+.toast-message {
+    background: white;
+    padding: 1rem 1.5rem;
+    margin-bottom: 10px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border-left: 5px solid transparent;
+}
+
+.toast-success {
+    border-left-color: var(--success);
+}
+
+.toast-error {
+    border-left-color: var(--danger);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Helper Classes */
+.max-w-800 {
+    max-width: 800px;
+    width: 100%;
+}
+
+.animate-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* 3. AUTH PAGES (Login/Register Only) */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--bg-card);
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border-top: 5px solid var(--accent-color);
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.brand-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.brand-title span {
+    color: var(--accent-color);
+}
+
+/* NAVBAR STYLING (Profile & User Pages) */
+
+/* 1. Container Navbar */
+.navbar-silver {
+    background-color: var(--primary-dark); /* Menggunakan variabel global */
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Shadow halus */
+    position: sticky; /* Agar tetap menempel di atas saat scroll */
+    top: 0;
+    z-index: 1000; /* Pastikan di atas elemen lain */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Garis pemisah tipis */
+}
+
+/* 2. Brand / Logo */
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white !important; /* Paksa warna putih */
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.5px;
+    transition: opacity 0.3s;
+}
+
+.navbar-brand:hover {
+    opacity: 0.9;
+}
+
+/* 3. Container Link (Menu) */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px; /* Jarak antar menu */
+}
+
+/* 4. Item Link Individual */
+.nav-links a {
+    color: #cbd5e1; /* Warna Silver/Abu terang */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 5px 0;
+}
+
+/* Efek Hover */
+.nav-links a:hover {
+    color: var(--accent-color); /* Warna Biru Muda saat hover */
+    transform: translateY(-2px); /* Sedikit naik */
+}
+
+/* State Active (Halaman yang sedang dibuka) */
+.nav-links a.active {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+/* Khusus Tombol Logout */
+.nav-links a.text-danger {
+    color: #ef4444 !important; /* Merah */
+    font-weight: 600;
+}
+
+.nav-links a.text-danger:hover {
+    color: #ff6b6b !important; /* Merah lebih terang saat hover */
+    background: rgba(239, 68, 68, 0.1);
+    padding: 5px 12px;
+    border-radius: 6px;
+    transform: none;
+}
+
+/* Responsif untuk Layar Kecil (Mobile) */
+@media (max-width: 768px) {
+    .navbar-silver {
+        flex-direction: column;
+        gap: 15px;
+        padding: 1rem;
+    }
+    
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+}
+
+/* Tambahan untuk Profile Page di dalam Admin Layout */
+.admin-container #profileContent {
+    padding-left: 0;
+    padding-right: 0;
+    margin-top: 0;
+    max-width: 100%; /* Agar mengisi ruang admin content */
+}
+
+/* Pastikan Toggle Button terlihat */
+.toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--primary-dark);
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Loading state agar perpindahan layout tidak 'glitch' */
+body:not(.loaded) #profileContent {
+    opacity: 0;
+}
+body.loaded #profileContent {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}

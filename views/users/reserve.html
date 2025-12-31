@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve - Silver Gym</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/user.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <nav class="navbar-silver d-flex justify-content-between align-items-center">
+        <a href="/home" class="navbar-brand"><i class="fas fa-dumbbell text-info"></i> <span class="brand-text">Silver <span style="color:var(--accent-color)">Gym</span></span>
+        <div class="nav-links">
+            <a href="/home">Home</a>
+            <a href="/about">About</a>
+            <a href="/reserve" class="active">Reserve</a>
+            <a href="/profile/settings">Profile</a>
+            <a href="/auth/logout" class="text-danger">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <h2 class="text-center fw-bold mb-4" style="color: var(--primary-dark);">Book Your Session</h2>
+        
+        <div class="card shadow-sm border-0 mb-5 max-w-800 mx-auto animate-up">
+            <div class="card-body p-4">
+                <label class="form-label fw-bold text-muted text-uppercase small">Select Booking Date</label>
+                <div class="d-flex gap-3 flex-wrap">
+                    <input type="date" id="bookingDate" class="form-control form-control-lg" style="flex: 1;">
+                    <button class="btn btn-silver" style="width:auto; padding: 0 30px;" onclick="loadSchedules()">
+                        <i class="fas fa-search me-2"></i> Check
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="scheduleContainer" class="max-w-800 mx-auto">
+            <div class="text-center text-muted mt-5">
+                <i class="fas fa-calendar-alt fa-4x mb-3 opacity-25"></i>
+                <p class="h5">Select a date to view classes.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="bookingModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h4 class="mb-0 fw-bold text-primary"><i class="fas fa-receipt me-2"></i>Confirm Booking</h4>
+            </div>
+            
+            <div class="modal-body">
+                <div class="bg-light p-3 rounded mb-3">
+                    <p class="text-muted mb-1 small fw-bold">CLASS DETAILS</p>
+                    <h5 class="fw-bold text-dark" id="modalActivityName">-</h5>
+                    <div class="d-flex justify-content-between mt-2 text-secondary">
+                        <small><i class="fas fa-calendar me-1"></i> <span id="modalDate">-</span></small>
+                        <small><i class="fas fa-clock me-1"></i> <span id="modalTime">-</span></small>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small text-muted fw-bold">PAYMENT METHOD</label>
+                    <div class="payment-method-card">
+                        <i class="fab fa-cc-visa fa-2x"></i>
+                        <div>
+                            <div class="fw-bold" style="font-size: 0.9rem;">Visa ending in 4242</div>
+                            <small class="text-success fw-bold"><i class="fas fa-check-circle me-1"></i>Verified</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="total-section">
+                    <span class="fw-bold text-muted">Total Amount</span>
+                    <span class="amount-display">$15.00</span>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('bookingModal')">Cancel</button>
+                    <button type="button" id="btnPayConfirm" class="btn btn-silver" onclick="processPayment()">
+                        Pay & Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/user.js"></script>
+    <script>
+        // Init Date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('bookingDate').value = today;
+        document.getElementById('bookingDate').min = today;
+        loadSchedules(); 
+    </script>
+</body>
+</html>

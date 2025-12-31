@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Silver Gym</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/user.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <nav class="navbar-silver d-flex justify-content-between align-items-center">
+        <a href="/home" class="navbar-brand"><i class="fas fa-dumbbell text-info"></i> Silver Gym</a>
+        <div class="nav-links">
+            <a href="/home" class="active">Home</a>
+            <a href="/about">About</a>
+            <a href="/reserve">Reserve</a>
+            <a href="/profile/settings">Profile</a>
+            <a href="/auth/logout" class="text-danger">Logout</a>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-slideshow">
+            <div class="slide" style="background-image: url('https://tse1.mm.bing.net/th/id/OIP.AKEUdt_7AS09gz18WARPiQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3');"></div>
+            <div class="slide" style="background-image: url('https://tse2.mm.bing.net/th/id/OIP.vunCadhPVBKNmAwdEv7s5AHaEK?rs=1&pid=ImgDetMain&o=7&rm=3');"></div>
+            <div class="slide" style="background-image: url('https://static2.bigstockphoto.com/7/8/3/large1500/387533794.jpg');"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title animate-up">Forge Your <span style="color:var(--accent-color)">Best Self</span></h1>
+            <p class="hero-subtitle animate-up" style="animation-delay: 0.1s;">
+                Join the best fitness community. Modern equipment, professional trainers, and supportive environment.
+            </p>
+            <div class="animate-up" style="animation-delay: 0.2s;">
+                <a href="/reserve" class="btn btn-silver" style="width:auto; padding: 12px 40px;">Book Session</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container pb-5">
+        <h3 class="text-center fw-bold mb-5" style="color: var(--primary-dark);">Our Premium Packages</h3>
+        <div id="packagesContainer" class="cards-container">
+            <div class="text-center w-100 py-5"><span class="spinner-border text-primary"></span> Loading packages...</div>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/user.js"></script>
+    <script>loadHomeData();</script>
+</body>
+</html>
